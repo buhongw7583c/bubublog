@@ -1,0 +1,44 @@
+media:
+  input: public/images
+  output: /images
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: src/content/blog
+    view:
+      fields: [title, pubDatetime, draft]
+    fields:
+      - name: title
+        label: 文章标题
+        type: string
+        required: true
+      - name: pubDatetime
+        label: 发布时间
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: UTC
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: description
+        label: 文章摘要
+        type: string
+        required: true
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+        default: ["日常"]
+      - name: draft
+        label: 保存为草稿
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
+        type: rich-text

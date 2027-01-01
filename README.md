@@ -1,4 +1,65 @@
+# Bubu Blog
+
+This personal blog is built on the AstroPaper theme. Its posts live in
+`src/content/blog/`; the original theme examples remain in `src/content/posts/`
+for reference and are not published.
+
+## Running and writing
+
+Use Node.js 24 and pnpm, then run:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Add Markdown or MDX files to `src/content/blog/`. Each post needs a `title`,
+`pubDatetime`, and `description` in its frontmatter; see
+[`welcome.md`](src/content/blog/welcome.md) for an example. Set `draft: true`
+to keep a post unpublished. Edit `src/content/pages/about.md` and
+`astro-paper.config.ts` to personalize the introduction, title, author,
+timezone, and links.
+
+### Writing in Pages CMS
+
+After [`.pages.yml`](.pages.yml) is on GitHub, sign in at
+[Pages CMS](https://app.pagescms.org/) and grant the app access to
+`buhongw7583c/bubublog`. Open the `main` branch and select
+**博客文章 → New entry**. Paste your article into **正文** and fill in the
+title, publication date (UTC), and summary. Uploaded images go to
+`public/images/` and are served from `/images/`.
+
+Save with **保存为草稿** enabled to keep the post off the public site. Saving
+commits the article to GitHub, which triggers a Cloudflare Pages build. To
+publish it, clear the draft flag and wait for the production deployment
+to succeed.
+
+## Deploying with Cloudflare Pages
+
+1. Commit and push your changes to GitHub.
+2. In your Cloudflare account, create a **Pages** project and connect the
+   `buhongw7583c/bubublog` GitHub repository. Select `main` as the production
+   branch.
+3. Use `pnpm build` as the build command and `dist` as the build output
+   directory. Set `NODE_VERSION` to `24` and `PNPM_VERSION` to `11.3.0`.
+4. Set the `SITE_URL` build environment variable to the final production URL,
+   including `https://`, and deploy. The configured fallback
+   `https://bubublog.pages.dev/` is provisional: Cloudflare may assign a
+   different address. Update `SITE_URL` and redeploy after the actual address
+   or a custom domain is known so canonical links, the sitemap, and RSS use
+   the correct URL.
+
+Cloudflare builds subsequent GitHub pushes automatically. See the
+[Cloudflare Pages build configuration documentation](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+for details.
+
+---
+
 # AstroPaper 📄
+
+The following is the original theme documentation. Where it refers to
+`src/content/posts/` as the published posts directory, use
+`src/content/blog/` instead for this site.
 
 ![AstroPaper](public/default-og.jpg)
 [![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)](https://www.figma.com/community/file/1356898632249991861)
@@ -57,7 +118,8 @@ Inside of AstroPaper, you'll see the following folders and files:
 │   ├── content/
 │   │   ├── pages/
 │   │   │   └── about.md
-│   │   └── posts/
+│   │   ├── blog/          # published posts
+│   │   └── posts/         # original theme examples
 │   │       └── some-blog-posts.md
 │   ├── i18n/
 │   ├── layouts/
@@ -72,16 +134,16 @@ Inside of AstroPaper, you'll see the following folders and files:
 └── astro.config.ts
 ```
 
-All blog posts are stored in the `src/content/posts/` directory. You can organise posts into subdirectories — the subdirectory name becomes part of the post URL.
+Blog posts are stored in the `src/content/blog/` directory. You can organise posts into subdirectories — the subdirectory name becomes part of the post URL.
 
 ## 📖 Documentation
 
 Documentation can be read in two formats\_ _markdown_ & _blog post_.
 
-- Configuration - [markdown](src/content/posts/how-to-configure-astropaper-theme.md) | [blog post](https://astro-paper.pages.dev/posts/how-to-configure-astropaper-theme/)
-- Add Posts - [markdown](src/content/posts/adding-new-post.md) | [blog post](https://astro-paper.pages.dev/posts/adding-new-posts-in-astropaper-theme/)
-- Customize Color Schemes - [markdown](src/content/posts/customizing-astropaper-theme-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/customizing-astropaper-theme-color-schemes/)
-- Predefined Color Schemes - [markdown](src/content/posts/predefined-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/predefined-color-schemes/)
+- Configuration - [markdown](src/content/posts/how-to-configure-astropaper-theme.mdx) | [blog post](https://astro-paper.pages.dev/posts/how-to-configure-astropaper-theme/)
+- Add Posts - [markdown](src/content/posts/adding-new-post.mdx) | [blog post](https://astro-paper.pages.dev/posts/adding-new-posts-in-astropaper-theme/)
+- Customize Color Schemes - [markdown](src/content/posts/customizing-astropaper-theme-color-schemes.mdx) | [blog post](https://astro-paper.pages.dev/posts/customizing-astropaper-theme-color-schemes/)
+- Predefined Color Schemes - [markdown](src/content/posts/_color-schemes/predefined-color-schemes.mdx) | [blog post](https://astro-paper.pages.dev/posts/predefined-color-schemes/)
 
 ## 💻 Tech Stack
 
