@@ -20,6 +20,12 @@ to keep a post unpublished. Edit `src/content/pages/about.md` and
 `astro-paper.config.ts` to personalize the introduction, title, author,
 timezone, and links.
 
+To change the homepage photo, replace
+[`home-hero.webp`](src/assets/images/home-hero.webp) with a portrait WebP
+(at least 768 pixels wide), then update the alt text in
+[`index.astro`](src/pages/index.astro). Astro generates smaller versions
+for different screen sizes. The homepage frames the photo in a 4:5 crop.
+
 ### Writing in Pages CMS
 
 After [`.pages.yml`](.pages.yml) is on GitHub, sign in at
